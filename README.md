@@ -6,8 +6,8 @@ This is assignment for week 9 on Classification using Bagging and Boosting Techn
 
 A) Open the folder `src/` and complete the functions:
 There are two files, data_utils.py and mnist_utils.py that should not be changed.
-data_utils.py loads train and test sets for titanic dataset
-mnist_utils.py loads train and test sets for mnist digit classification dataset
+- data_utils.py loads train and test sets for titanic dataset. 
+- mnist_utils.py loads train and test sets for mnist digit classification dataset. 
 
 I) implement the random forest algorithm, a bagging technique in random_forest.py
 II) complete the adaboost algorithm in adaboost.py 
