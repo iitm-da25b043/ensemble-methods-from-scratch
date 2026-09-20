@@ -1,15 +1,20 @@
-# Week 08 - Classification - Decision Trees 
+# Week 09 - Classification - Bagging & Boosting 
 
-This is assignment for week 8 on Classification using Decision Trees
+This is assignment for week 9 on Classification using Bagging and Boosting Techniques
 
 ## Tasks
 
 A) Open the folder `src/` and complete the functions:
-There is one file, data_loader.py, that should not be changed. 
+There are two files, data_utils.py and mnist_utils.py that should not be changed.
+data_utils.py loads train and test sets for titanic dataset
+mnist_utils.py loads train and test sets for mnist digit classification dataset
 
-I) complete the recursive file search algorithm in file_search.py 
-II) implement insertion, deletion and in order traversal in binary search trees, in bst.py
-III) implement decision tree algorithm - gini index, entropy, traversal and pruning.
+I) implement the random forest algorithm, a bagging technique in random_forest.py
+II) complete the adaboost algorithm in adaboost.py 
+III) implement multiclass logistic regression in multiclass_logistic.py
+IV) implement categorical cross entropy and top_k accuracy in multiclass_metrics.py
+Note: Random forest natively handles multi class. There are test cases to evaluate the 
+random forest algorithm on multiclass data. 
 
 B) Testing your code
 
@@ -21,7 +26,7 @@ python -m unittest discover
 
 To run specific tests, run the following
 ```bash 
-python -m unittest tests/test_public_decisiontree.py
+python -m unittest tests/test_public_adaboost.py
 ```
 
 C) Linting
