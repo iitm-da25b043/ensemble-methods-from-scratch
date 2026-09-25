@@ -32,10 +32,10 @@ class MultiClassLogisticRegression:
 
     def _softmax(self, logits):
         """Computes numerically stable Softmax for a single vector of logits."""
-        max_logit = max(None)
-        exps = [None]
-        sum_exps = sum(None)
-        return [None]
+        max_logit = max(logits)
+        exps = [math.exp(logit - max_logit) for logit in logits]
+        sum_exps = sum(exps)
+        return [exp / sum_exps for exp in exps]
 
     def fit(self, X, y):
         n_samples = len(X)
@@ -46,16 +46,16 @@ class MultiClassLogisticRegression:
         # Weights in a 2D vector with as as many rows as number of classes
         # and as many columns as features
         self.weights = [
-            [random.gauss(0, 0.01) for _ in range(None)]
-            for _ in range(None )
+            [random.gauss(0, 0.01) for _ in range(n_features)]
+            for _ in range(self.num_classes)
         ]
         # biases is a vector with as many rows and number of classes
-        self.biases = [0.0] * None
+        self.biases = [0.0] * self.num_classes
 
         # One-hot encode targets
         y_one_hot = []
         for label in y:
-            one_hot = [0.0] * None 
+            one_hot = [0.0] * self.num_classes
             one_hot[label] = 1.0
             y_one_hot.append(one_hot)
 
@@ -73,10 +73,10 @@ class MultiClassLogisticRegression:
 
                 # Initialize gradients for batch
                 dW = [
-                    [0.0 for _ in range(None)]
-                    for _ in range(None)
+                    [0.0 for _ in range(n_features)]
+                    for _ in range(self.num_classes)
                 ]
-                db = [0.0] * None
+                db = [0.0] * self.num_classes
 
                 for idx in batch_indices:
                     x_i = X[idx]
@@ -85,30 +85,30 @@ class MultiClassLogisticRegression:
                     # Forward pass: Compute logits (z = W * x + b)
                     logits = [
                         sum(
-                            None * None
+                            self.weights[c][j] * x_i[j]
                             for j in range(n_features)
                         )
                         + self.biases[c]
-                        for c in range(None)
+                        for c in range(self.num_classes)
                     ]
 
-                    probs = None
+                    probs = self._softmax(logits)
 
                     # Compute gradients (Error = Prob - OneHot)
                     # for each class
                     for c in range(self.num_classes):
-                        error = probs[None] - y_i[None]
-                        db[c] += None
+                        error = probs[c] - y_i[c]
+                        db[c] += error
                         for j in range(n_features):
-                            dW[c][j] += None * None 
+                            dW[c][j] += error * x_i[j]
 
                 # Update weights and biases with L2 Regularization
                 for c in range(self.num_classes):
-                    self.biases[c] -= self.lr * None
+                    self.biases[c] -= self.lr * db[c] / current_batch_size
 
                     for j in range(n_features):
-                        grad = (None) + (
-                            self.l2_reg * None
+                        grad = (dW[c][j] / current_batch_size) + (
+                            self.l2_reg * self.weights[c][j]
                         )
                         self.weights[c][j] -= self.lr * grad
 
@@ -118,11 +118,14 @@ class MultiClassLogisticRegression:
         probabilities = []
         for x_i in X:
             logits = [
-                sum(None)
+                sum(
+                    self.weights[c][j] * x_i[j]
+                    for j in range(n_features)
+                )
                 + self.biases[c]
                 for c in range(self.num_classes)
             ]
-            probabilities.append(self._softmax(None))
+            probabilities.append(self._softmax(logits))
         return probabilities
 
     def predict(self, X):
