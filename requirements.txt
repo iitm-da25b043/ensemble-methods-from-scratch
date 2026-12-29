@@ -1,4 +1,1 @@
-math
-numpy
-flake8
-pylint
+# No third-party packages needed
